@@ -15,20 +15,7 @@ The demo prints the first-page and complete counts, then replaces the catalog wi
 
 ## Protocol flow
 
-```mermaid
-flowchart TD
-    A[Initialize client and server] --> B{Version and tools supported?}
-    B -->|No| C[Stop]
-    B -->|Yes| D[Notify initialized]
-    D --> E[Start a fresh snapshot]
-    E --> F[Request next page]
-    F --> G{Valid reply?}
-    G -->|No| H[Keep previous snapshot]
-    G -->|Yes| I{Cursor present?}
-    I -->|Yes| F
-    I -->|No| J[Replace catalog]
-    J -->|List changed| E
-```
+![After initialization the catalog builds a fresh snapshot page by page and publishes only a complete valid result.](docs/architecture.svg)
 
 The client supports the **2025-11-25** handshake. An empty tools capability still enables discovery. Change notifications require explicit support. Each session owns its tokens, and a catalog edit invalidates tokens from previous revisions. The fixture returns error `-32602` for stale or foreign tokens. A subsequent refresh starts at the beginning.
 
