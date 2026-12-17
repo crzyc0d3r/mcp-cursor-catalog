@@ -1,40 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="516" viewBox="0 0 960 516" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="601" viewBox="0 0 960 601" role="img" aria-labelledby="title description">
   <title id="title">After initialization the catalog builds a fresh snapshot page by page and publishes only a complete valid result.</title>
   <desc id="description">Confirm support for the protocol version and tools, then notify the server that initialization succeeded. Build a fresh snapshot by following each page cursor. An invalid page leaves the previous catalog intact. The last valid page triggers an atomic replacement. A list change starts a fresh snapshot.</desc>
-  <defs>
-    <style>
-      svg { --bg:#f8fafc; --frame:#cbd8e6; --fg:#152d48; --sub:#3b536b; --line:#59708b; --card:#fff; --end:#152d48; --on:#fff }
-      .green {color:#00786d} .blue {color:#2a5bc0} .amber {color:#b64d18} .violet {color:#6b51b8}
-      .neutral {color:var(--line)} .ink {color:var(--end)}
-      .page {fill:var(--bg)} .outline {stroke:var(--frame);stroke-width:2}
-      .line,.glyph {fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:3}
-      .return {stroke-dasharray:7 7}
-      .box {fill:var(--card);stroke:currentColor;stroke-opacity:.48;stroke-width:1.8}
-      .well {fill:currentColor;fill-opacity:.1}
-      text {font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-weight:650;fill:var(--fg)}
-      .main,.title,.mini {letter-spacing:-.3px} .body {font-weight:400;fill:var(--sub)}
-      .tag,.mini {fill:currentColor} .ink .box {fill:var(--end);stroke:none}
-      .ink text {fill:var(--on)} .ink .well {fill:var(--on);fill-opacity:.13} .ink use {color:var(--on)}
-      @media (prefers-color-scheme:dark) {
-        svg {--bg:#101b2a; --frame:#334960; --fg:#f1f5fc; --sub:#c0cfe2; --line:#abbfd7; --card:#1a2b41; --end:#dceaff; --on:#10213a}
-        .green {color:#5ddccb} .blue {color:#94bbff} .amber {color:#ffaf7c} .violet {color:#c2affe}
-      }
-    </style>
-    <g id="shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
-    <g id="send" class="glyph"><path d="M3 20 44 5 30 44l-9-16ZM21 28 44 5M21 28l-4 12 9-5"/></g>
-    <g id="doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
-    <g id="stop" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m17 17 14 14m0-14L17 31"/></g>
-    <g id="check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
-  </defs>
-  <rect class="page outline" x="1" y="1" width="958" height="514" rx="24"/>
-  <g class="neutral"><path d="M480 115V149" class="line"/><path d="M474 145h12l-6 10Z" fill="currentColor"/></g>
-  <g class="neutral"><path d="M480 227V261" class="line"/><path d="M474 257h12l-6 10Z" fill="currentColor"/></g>
-  <g class="amber"><path d="M480 359V368q0 10 -10 10H278q-10 0 -10 10V393" class="line"/><path d="M262 389h12l-6 10Z" fill="currentColor"/></g>
-  <g class="green"><path d="M480 359V368q0 10 10 10H682q10 0 10 10V393" class="line"/><path d="M686 389h12l-6 10Z" fill="currentColor"/></g>
-  <g class="blue"><path d="M890 446H912q15 0 15 -15V207q0 -15 -15 -15H842" class="line return"/><path d="M846 186v12l-11 -6Z" fill="currentColor"/><g transform="translate(927 319) rotate(90)"><rect class="page" x="-90.6" y="-14" width="181.2" height="28" rx="10"/><text x="0" y="6" class="tag" font-size="17" >Tool list changed</text></g></g>
-  <g class="ink"><rect class="box" x="162" y="26" width="636" height="88" rx="34"/><circle class="well" cx="208" cy="70" r="27"/><use xlink:href="#shield" transform="translate(191 53) scale(0.71)"/><text x="511" y="66" class="main" font-size="25" >Negotiate the client and server capabilities</text><text x="511" y="92" class="body" font-size="19" >Confirm the protocol and tool support, then signal readiness.</text></g>
-  <g class="green"><rect class="box" x="128" y="158" width="704" height="68" rx="16"/><circle class="well" cx="174" cy="192" r="27"/><use xlink:href="#send" transform="translate(157 175) scale(0.71)"/><text x="511" y="200" class="title" font-size="23" >Start a new catalog snapshot</text></g>
-  <g class="violet"><rect class="box" x="95" y="270" width="770" height="88" rx="16"/><circle class="well" cx="141" cy="314" r="27"/><use xlink:href="#doc" transform="translate(124 297) scale(0.71)"/><text x="511" y="310" class="title" font-size="23" >Request and validate the next page</text><text x="511" y="336" class="body" font-size="19" >Follow the cursor until the server returns the final page.</text></g>
-  <g class="amber"><rect class="box" x="72" y="402" width="392" height="88" rx="16"/><circle class="well" cx="118" cy="446" r="27"/><use xlink:href="#stop" transform="translate(101 429) scale(0.71)"/><text x="299" y="442" class="title" font-size="23" >Invalid reply</text><text x="299" y="468" class="body" font-size="18" >Keep the previous snapshot intact.</text></g>
-  <g class="green"><rect class="box" x="496" y="402" width="392" height="88" rx="16"/><circle class="well" cx="542" cy="446" r="27"/><use xlink:href="#check" transform="translate(525 429) scale(0.71)"/><text x="723" y="442" class="title" font-size="23" >Final page received</text><text x="723" y="468" class="body" font-size="19" >Replace the catalog atomically.</text></g>
+  <style>
+    text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; text-anchor: middle; fill: #f1f5fc; font-weight: 700; letter-spacing: -.3px; }
+    .hero { fill: currentColor; font-weight: 700; letter-spacing: -.6px; }
+    .detail { fill: #c0cfe2; font-weight: 400; letter-spacing: 0; }
+    .inverse { fill: #10213a; }
+    .label { fill: currentColor; font-weight: 600; letter-spacing: 0; }
+    .line,.glyph { fill: none; stroke: currentColor; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+    .return { stroke-dasharray: 8 8; }
+    .inverse.detail { fill: #253c59; }
+    .page { fill: #101b2a; } .tag {fill: currentColor;}
+  </style>
+  <rect x="1" y="1" width="958" height="599" rx="24" fill="#101b2a" stroke="#304157" stroke-width="2"/>
+  <g color="#c1d4ea"><path d="M480 115V149" class="line"/><path d="M474 145h12l-6 10Z" fill="currentColor"/></g>
+  <g color="#c1d4ea"><path d="M480 227V261" class="line"/><path d="M474 257h12l-6 10Z" fill="currentColor"/></g>
+  <g color="#ffad79"><path d="M480 359V368q0 10 -10 10H278q-10 0 -10 10V393" class="line"/><path d="M262 389h12l-6 10Z" fill="currentColor"/></g>
+  <g color="#57e0cb"><path d="M480 359V368q0 10 10 10H682q10 0 10 10V393" class="line"/><path d="M686 389h12l-6 10Z" fill="currentColor"/></g>
+  <g color="#ffad79"><path d="M890 488.5H912q15 0 15 -15V207q0 -15 -15 -15H842" class="line return"/><path d="M846 186v12l-11 -6Z" fill="currentColor"/><g transform="translate(927 319) rotate(90)"><rect class="page" x="-90.6" y="-14" width="181.2" height="28" rx="10"/><text x="0" y="6" class="tag" font-size="17">Tool list changed</text></g></g>
+  <g color="#dae8fa"><rect x="162" y="26" width="636" height="88" rx="44" fill="#dae8fa" stroke="#dae8fa" stroke-width="1.7"/><g transform="translate(189 51) scale(0.950)" stroke="#12b69e" fill="none" stroke-linecap="round" stroke-width="3.7"><path d="M3 16v8m7-15v22m7-27v32m7-23v14m7-20v26m7-18v10"/></g><text x="518" y="66" class="inverse" font-size="25.24">Negotiate the client and server capabilities</text><text x="518" y="92" class="inverse detail" font-size="17.59">Confirm the protocol and tool support, then signal readiness.</text></g>
+  <g color="#57e0cb"><rect x="128" y="158" width="704" height="68" rx="15" fill="#103633" stroke="#347d74" stroke-width="1.7"/><text x="480" y="200" class="main" font-size="23.7">Start a new catalog snapshot</text></g>
+  <g color="#c1d4ea"><rect x="95" y="270" width="770" height="88" rx="15" fill="#203249" stroke="#849db9" stroke-width="1.7"/><g transform="translate(113 298.67) scale(0.3833)" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M120 5L149 16V32Q149 57 120 75Q91 57 91 32V16Z" fill="currentColor" fill-opacity=".08" stroke-opacity=".35"/><path d="M106 37L116 47 135 26" stroke-width="4"/><path d="M40 21h39" stroke-width="4" opacity="0.65"/><path d="M161 21h39" stroke-width="4" opacity="0.65"/><path d="M19 37h60" stroke-width="4" opacity="0.65"/><path d="M161 37h60" stroke-width="4" opacity="0.65"/><path d="M51 53h28" stroke-width="4" opacity="0.65"/><path d="M161 53h28" stroke-width="4" opacity="0.65"/></g></g><text x="521" y="310" class="main" font-size="23.7">Request and validate the next page</text><text x="521" y="336" class="detail" font-size="19.4">Follow the cursor until the server returns the final page.</text></g>
+  <g color="#ffad79"><g transform="translate(133 483) scale(1.1250)" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M120 5L149 16V32Q149 57 120 75Q91 57 91 32V16Z" fill="currentColor" fill-opacity=".08" stroke-opacity=".35"/><path d="M106 37L116 47 135 26" stroke-width="4"/><path d="M40 21h39" stroke-width="4" opacity="0.65"/><path d="M161 21h39" stroke-width="4" opacity="0.65"/><path d="M19 37h60" stroke-width="4" opacity="0.65"/><path d="M161 37h60" stroke-width="4" opacity="0.65"/><path d="M51 53h28" stroke-width="4" opacity="0.65"/><path d="M161 53h28" stroke-width="4" opacity="0.65"/></g></g><text x="268" y="438" class="hero" font-size="26">Invalid reply</text><text x="268" y="464" class="detail" font-size="18.4">Keep the previous snapshot intact.</text></g>
+  <g color="#8eb5ff"><g transform="translate(557 483) scale(1.1250)" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="25" y="6" width="166" height="47" rx="6" fill="#101b2a"/><rect x="37" y="16" width="166" height="47" rx="6" fill="#101b2a"/><rect x="49" y="26" width="166" height="47" rx="6" fill="#101b2a"/><path d="M65 39h69" stroke-width="3" opacity="1.0"/><path d="M65 49h107" stroke-width="3" opacity="0.8"/><path d="M65 59h92" stroke-width="3" opacity="0.6"/><circle cx="194" cy="41" r="6" fill="#101b2a"/></g></g><text x="692" y="438" class="hero" font-size="26">Final page received</text><text x="692" y="464" class="detail" font-size="19.4">Replace the catalog atomically.</text></g>
 </svg>
