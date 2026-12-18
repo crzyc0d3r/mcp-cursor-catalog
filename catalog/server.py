@@ -1,4 +1,5 @@
 """In-memory JSON-RPC transport and revisioned tool catalog."""
+from collections.abc import Iterable
 from copy import deepcopy
 from secrets import token_urlsafe
 
@@ -6,6 +7,8 @@ VERSION = "2025-11-25"
 
 
 def definitions(count):
+    if type(count) is not int or count < 0:
+        raise ValueError("Tool count must be a non-negative integer")
     return [{"name": f"forecast_{i:02d}", "inputSchema": {"type": "object"}}
             for i in range(count)]
 
@@ -14,15 +17,23 @@ class Server:
     """Each connection owns its own token space and initialization state."""
 
     def __init__(self, tools, sizes=(2, 1, 4), changes=True):
+        if isinstance(sizes, (str, bytes, bytearray, dict)) or not isinstance(sizes, Iterable):
+            raise ValueError("Page sizes must be positive integers")
+        sizes = tuple(sizes)
         if not sizes or any(type(n) is not int or n < 1 for n in sizes):
             raise ValueError("Page sizes must be positive integers")
-        self.sizes = tuple(sizes)
+        self.sizes = sizes
         self.capabilities = {"tools": {"listChanged": True} if changes else {}}
         self.revision = 0
         self.replace(tools)
 
     def replace(self, tools):
-        self.tools = sorted(deepcopy(tools), key=lambda t: t["name"])
+        if isinstance(tools, (str, bytes, bytearray, dict)) or not isinstance(tools, Iterable):
+            raise ValueError("Tools must be an iterable of tool definitions")
+        materialized = deepcopy(list(tools))
+        if any(not isinstance(t, dict) or not isinstance(t.get("name"), str) for t in materialized):
+            raise ValueError("Each tool definition must be a dict with a string 'name'")
+        self.tools = sorted(materialized, key=lambda t: t["name"])
         self.revision += 1
         if self.capabilities.get("tools", {}).get("listChanged"):
             return {"jsonrpc": "2.0", "method": "notifications/tools/list_changed"}
@@ -41,15 +52,20 @@ class Session:
 
     def __call__(self, request):
         self.requests.append(deepcopy(request))
-        method = request["method"]
+        if not isinstance(request, dict):
+            return {"jsonrpc": "2.0", "id": None,
+                    "error": {"code": -32600, "message": "Invalid request"}}
         envelope = {"jsonrpc": "2.0", "id": request.get("id")}
 
         def error(code, message):
             return {**envelope, "error": {"code": code, "message": message}}
 
-        if request.get("jsonrpc") != "2.0":
+        method = request.get("method")
+        if request.get("jsonrpc") != "2.0" or not isinstance(method, str):
             return error(-32600, "Invalid request")
         params = request.get("params", {})
+        if not isinstance(params, dict):
+            return error(-32602, "Invalid params")
         if method == "initialize" and self.phase == "new":
             if not {"clientInfo", "capabilities", "protocolVersion"} <= params.keys():
                 return error(-32602, "Incomplete handshake")
