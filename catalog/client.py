@@ -42,8 +42,8 @@ class Catalog:
             raise ProtocolError("Unsupported protocol version")
         if not isinstance(info.get("serverInfo"), dict):
             raise ProtocolError("Missing server info")
-        caps = info.get("capabilities", {})
-        if "tools" not in caps or not isinstance(caps["tools"], dict):
+        caps = info.get("capabilities")
+        if not isinstance(caps, dict) or "tools" not in caps or not isinstance(caps["tools"], dict):
             raise ProtocolError("Tool discovery unavailable")
         self.changes = caps["tools"].get("listChanged") is True
         self.transport({"jsonrpc": "2.0", "method": "notifications/initialized"})
@@ -52,6 +52,8 @@ class Catalog:
     def refresh(self, max_pages=1000):
         if not self.ready:
             raise ProtocolError("Initialize first")
+        if type(max_pages) is not int or max_pages < 1:
+            raise ProtocolError("Page budget must be a positive integer")
         found, tokens, params = {}, set(), {}
         for _ in range(max_pages):
             result = self.call("tools/list", params)
@@ -59,7 +61,7 @@ class Catalog:
                 raise ProtocolError("Invalid page")
             for tool in result["tools"]:
                 name = tool.get("name") if isinstance(tool, dict) else None
-                if not isinstance(name, str) or not name or name in found:
+                if not isinstance(name, str) or not name.strip() or name in found:
                     raise ProtocolError("Missing or duplicate tool name")
                 if not isinstance(tool.get("inputSchema"), dict):
                     raise ProtocolError("Missing input schema")
@@ -68,15 +70,16 @@ class Catalog:
                 self._cache = tuple(found.values())
                 return self.tools
             cursor = result["nextCursor"]
-            if not isinstance(cursor, str) or cursor in tokens:
+            if not isinstance(cursor, str) or not cursor or cursor in tokens:
                 raise ProtocolError("Invalid or repeated cursor")
             tokens.add(cursor)
             params = {"cursor": cursor}
         raise ProtocolError("Page budget exceeded")
 
-    def notify(self, event):
-        if (self.changes and event.get("jsonrpc") == "2.0" and "id" not in event
+    def notify(self, event, max_pages=1000):
+        if (self.ready and self.changes and isinstance(event, dict)
+                and event.get("jsonrpc") == "2.0" and "id" not in event
                 and event.get("method") == "notifications/tools/list_changed"):
-            self.refresh()
+            self.refresh(max_pages=max_pages)
             return True
         return False
